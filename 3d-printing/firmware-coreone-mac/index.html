@@ -1,0 +1,989 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Firmware Core One - Compilation sur Mac Apple Silicon - Notebook Technique</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#compiler-le-firmware-prusa-core-one-sur-mac-apple-silicon-m1m2m3" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Notebook Technique" class="md-header__button md-logo" aria-label="Notebook Technique" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Notebook Technique
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Firmware Core One - Compilation sur Mac Apple Silicon
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Notebook Technique" class="md-nav__button md-logo" aria-label="Notebook Technique" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Notebook Technique
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Impression 3D
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Impression 3D
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware Core One (Mac ARM)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware Core One (Mac ARM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectif
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-outils-necessaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les outils nécessaires
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-1-outils-de-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 — Outils de base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-2-outils-prusa-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 — Outils Prusa (OpenOCD)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-3-cloner-le-depot-du-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 — Cloner le dépôt du firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-4-environnement-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 — Environnement Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-5-fixer-la-version-du-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 5 — Fixer la version du firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-6-installer-le-compilateur-arm-natif-xpack-1331" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 6 — Installer le compilateur ARM natif (xPack 13.3.1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-7-brancher-le-compilateur-natif-a-la-place-de-celui-telecharge-par-le-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 7 — Brancher le compilateur natif à la place de celui téléchargé par le script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-8-compiler-le-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 8 — Compiler le firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recapitulatif-a-faire-a-chaque-nouvelle-session-de-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Récapitulatif — à faire à chaque nouvelle session de terminal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recapitulatif-a-refaire-avant-chaque-build-le-script-regenere-dependencies-et-ecrase-le-lien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Récapitulatif — à refaire AVANT CHAQUE build (le script régénère .dependencies/ et écrase le lien)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-9-patch-stepsmm-poulies-gt15-21t" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 9 — Patch steps/mm poulies GT1.5 21T
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-10-recuperer-le-bon-fichier-bbf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 10 — Récupérer le bon fichier .bbf
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-11-casser-le-scelle-appendix-obligatoire-une-seule-fois" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 11 — Casser le scellé "appendix" (obligatoire, une seule fois)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectif
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-outils-necessaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les outils nécessaires
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-1-outils-de-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 — Outils de base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-2-outils-prusa-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 — Outils Prusa (OpenOCD)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-3-cloner-le-depot-du-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 — Cloner le dépôt du firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-4-environnement-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 — Environnement Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-5-fixer-la-version-du-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 5 — Fixer la version du firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-6-installer-le-compilateur-arm-natif-xpack-1331" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 6 — Installer le compilateur ARM natif (xPack 13.3.1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-7-brancher-le-compilateur-natif-a-la-place-de-celui-telecharge-par-le-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 7 — Brancher le compilateur natif à la place de celui téléchargé par le script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-8-compiler-le-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 8 — Compiler le firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recapitulatif-a-faire-a-chaque-nouvelle-session-de-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Récapitulatif — à faire à chaque nouvelle session de terminal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recapitulatif-a-refaire-avant-chaque-build-le-script-regenere-dependencies-et-ecrase-le-lien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Récapitulatif — à refaire AVANT CHAQUE build (le script régénère .dependencies/ et écrase le lien)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-9-patch-stepsmm-poulies-gt15-21t" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 9 — Patch steps/mm poulies GT1.5 21T
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-10-recuperer-le-bon-fichier-bbf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 10 — Récupérer le bon fichier .bbf
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-11-casser-le-scelle-appendix-obligatoire-une-seule-fois" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 11 — Casser le scellé "appendix" (obligatoire, une seule fois)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="compiler-le-firmware-prusa-core-one-sur-mac-apple-silicon-m1m2m3">Compiler le firmware Prusa Core One sur Mac Apple Silicon (M1/M2/M3...)</h1>
+<h2 id="objectif">Objectif</h2>
+<p>Mettre en place une chaîne de compilation 100% native Apple Silicon (sans Rosetta) pour construire le firmware Prusa-Firmware-Buddy pour l'imprimante Core One, en vue d'y intégrer plus tard des modifications personnalisées (steps/mm pour poulies GT1.5 21T).</p>
+<hr />
+<h2 id="les-outils-necessaires">Les outils nécessaires</h2>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Homebrew</strong></td>
+<td>Gestionnaire de paquets pour macOS. Sert à installer tous les outils ci-dessous.</td>
+</tr>
+<tr>
+<td><strong>Xcode Command Line Tools</strong></td>
+<td>Fournit les outils de compilation de base (git, clang) requis par Homebrew.</td>
+</tr>
+<tr>
+<td><strong>OpenOCD</strong></td>
+<td>Permet de communiquer avec la puce du Buddy board (flash, debug via JTAG/SWD).</td>
+</tr>
+<tr>
+<td><strong>jimtcl</strong></td>
+<td>Dépendance interne d'OpenOCD (interpréteur Tcl). Installée automatiquement, jamais utilisée directement.</td>
+</tr>
+<tr>
+<td><strong>Git</strong></td>
+<td>Pour cloner et gérer le dépôt source du firmware.</td>
+</tr>
+<tr>
+<td><strong>Python 3 (venv)</strong></td>
+<td>Le script de build (<code>build.py</code>) est écrit en Python. L'environnement virtuel (venv) isole ses dépendances du reste du système.</td>
+</tr>
+<tr>
+<td><strong>xPack arm-none-eabi-gcc 13.3.1</strong></td>
+<td>Le compilateur ARM qui transforme le code C/C++ du firmware en binaire exécutable par le microcontrôleur de l'imprimante. <strong>Important</strong> : c'est une version compilée nativement pour Apple Silicon (contrairement au compilateur téléchargé automatiquement par le script Prusa, qui est en x86_64 et nécessite Rosetta). La version 13.3.1 exacte est requise (une version plus récente comme 14.x déclenche un garde-fou de sécurité dans le code source de Prusa).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pourquoi ne pas utiliser le compilateur téléchargé automatiquement par le script Prusa ?</strong>
+Le script <code>build.py</code> télécharge par défaut un compilateur ARM en version Intel (x86_64), pensé pour tourner via la traduction Rosetta. Sur Mac Apple Silicon sans Rosetta installé, ce compilateur est inutilisable. On le remplace donc par une version native arm64 équivalente (xPack), placée exactement à l'endroit où le script s'attend à le trouver.</p>
+<hr />
+<h2 id="etape-1-outils-de-base">Étape 1 — Outils de base</h2>
+<div class="highlight"><pre><span></span><code>xcode-select<span class="w"> </span>--install
+</code></pre></div>
+<p>Si Homebrew n'est pas déjà installé :
+<div class="highlight"><pre><span></span><code>/bin/bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh<span class="k">)</span><span class="s2">&quot;</span>
+</code></pre></div></p>
+<p>Puis ajouter Homebrew au PATH (adapter le nom d'utilisateur) :
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zprofile
+<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;eval &quot;$(/opt/homebrew/bin/brew shellenv zsh)&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zprofile
+<span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>/opt/homebrew/bin/brew<span class="w"> </span>shellenv<span class="w"> </span>zsh<span class="k">)</span><span class="s2">&quot;</span>
+</code></pre></div></p>
+<p>Vérification :
+<div class="highlight"><pre><span></span><code>brew<span class="w"> </span>--version
+</code></pre></div></p>
+<hr />
+<h2 id="etape-2-outils-prusa-openocd">Étape 2 — Outils Prusa (OpenOCD)</h2>
+<div class="highlight"><pre><span></span><code>brew<span class="w"> </span>install<span class="w"> </span>openocd<span class="w"> </span>--HEAD
+</code></pre></div>
+<p>Vérification :
+<div class="highlight"><pre><span></span><code>openocd<span class="w"> </span>--version
+</code></pre></div></p>
+<p><em>(<code>jimtcl</code> est installé automatiquement comme dépendance d'OpenOCD, aucune action nécessaire.)</em></p>
+<hr />
+<h2 id="etape-3-cloner-le-depot-du-firmware">Étape 3 — Cloner le dépôt du firmware</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/Documents
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/prusa3d/Prusa-Firmware-Buddy.git
+<span class="nb">cd</span><span class="w"> </span>Prusa-Firmware-Buddy
+</code></pre></div>
+<hr />
+<h2 id="etape-4-environnement-python">Étape 4 — Environnement Python</h2>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</code></pre></div>
+<p>⚠️ La commande <code>source .venv/bin/activate</code> est à relancer à chaque nouvelle session de terminal avant de travailler sur ce projet (le prompt affiche <code>(.venv)</code> quand c'est actif).</p>
+<hr />
+<h2 id="etape-5-fixer-la-version-du-firmware">Étape 5 — Fixer la version du firmware</h2>
+<p>Vérifier la version actuelle sur l'écran de l'imprimante (Réglages → Système), puis :</p>
+<p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>v6.5.7
+</code></pre></div>
+<em>(remplacer par la version exacte affichée sur l'imprimante)</em></p>
+<hr />
+<h2 id="etape-6-installer-le-compilateur-arm-natif-xpack-1331">Étape 6 — Installer le compilateur ARM natif (xPack 13.3.1)</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/Documents
+curl<span class="w"> </span>-L<span class="w"> </span>-o<span class="w"> </span>xpack-arm-none-eabi-gcc-13.3.1.tar.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.3.1-1.1/xpack-arm-none-eabi-gcc-13.3.1-1.1-darwin-arm64.tar.gz
+
+mkdir<span class="w"> </span>-p<span class="w"> </span>~/xpack-arm-none-eabi-gcc-13.3.1
+tar<span class="w"> </span>-xzf<span class="w"> </span>xpack-arm-none-eabi-gcc-13.3.1.tar.gz<span class="w"> </span>-C<span class="w"> </span>~/xpack-arm-none-eabi-gcc-13.3.1<span class="w"> </span>--strip-components<span class="o">=</span><span class="m">1</span>
+</code></pre></div>
+<p>Vérification (doit afficher <code>arm64</code> et la version <code>13.3.1</code>) :
+<div class="highlight"><pre><span></span><code>file<span class="w"> </span>~/xpack-arm-none-eabi-gcc-13.3.1/bin/arm-none-eabi-gcc
+~/xpack-arm-none-eabi-gcc-13.3.1/bin/arm-none-eabi-gcc<span class="w"> </span>--version
+</code></pre></div></p>
+<p>Nettoyage de l'archive (plus utile une fois extraite) :
+<div class="highlight"><pre><span></span><code>rm<span class="w"> </span>~/Documents/xpack-arm-none-eabi-gcc-13.3.1.tar.gz
+</code></pre></div></p>
+<hr />
+<h2 id="etape-7-brancher-le-compilateur-natif-a-la-place-de-celui-telecharge-par-le-script">Étape 7 — Brancher le compilateur natif à la place de celui téléchargé par le script</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/Documents/Prusa-Firmware-Buddy
+rm<span class="w"> </span>-rf<span class="w"> </span>.dependencies/gcc-arm-none-eabi-13.3.1
+ln<span class="w"> </span>-s<span class="w"> </span>~/xpack-arm-none-eabi-gcc-13.3.1<span class="w"> </span>.dependencies/gcc-arm-none-eabi-13.3.1
+</code></pre></div>
+<p>Cette étape doit être <strong>refaite à chaque fois que le dossier <code>.dependencies/</code> est régénéré</strong> (par exemple après un <code>git clean</code> profond ou une réinstallation complète du dépôt), car le script de build recrée ce dossier automatiquement s'il ne le trouve pas.</p>
+<hr />
+<h2 id="etape-8-compiler-le-firmware">Étape 8 — Compiler le firmware</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/xpack-arm-none-eabi-gcc-13.3.1/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>build/
+./utils/build.py<span class="w"> </span>--preset<span class="w"> </span>coreone<span class="w"> </span>--build-type<span class="w"> </span>release<span class="w"> </span>--final
+</code></pre></div>
+<p>Compilation longue (10-20 minutes selon le Mac). Un succès se termine par :
+<div class="highlight"><pre><span></span><code>Building finished: 2 success, 0 failure(s).
+coreone_release_boot    SUCCESS
+coreone_release_noboot SUCCESS
+</code></pre></div></p>
+<p>Le firmware compilé (<code>.bbf</code>, à copier sur clé USB pour flasher) se trouve dans :
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-la<span class="w"> </span>~/Documents/Prusa-Firmware-Buddy/build/products/
+</code></pre></div></p>
+<hr />
+<h2 id="recapitulatif-a-faire-a-chaque-nouvelle-session-de-terminal">Récapitulatif — à faire à chaque nouvelle session de terminal</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/Documents/Prusa-Firmware-Buddy
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/xpack-arm-none-eabi-gcc-13.3.1/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+</code></pre></div>
+<h2 id="recapitulatif-a-refaire-avant-chaque-build-le-script-regenere-dependencies-et-ecrase-le-lien">Récapitulatif — à refaire AVANT CHAQUE build (le script régénère <code>.dependencies/</code> et écrase le lien)</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/Documents/Prusa-Firmware-Buddy
+rm<span class="w"> </span>-rf<span class="w"> </span>.dependencies/gcc-arm-none-eabi-13.3.1
+ln<span class="w"> </span>-s<span class="w"> </span>~/xpack-arm-none-eabi-gcc-13.3.1<span class="w"> </span>.dependencies/gcc-arm-none-eabi-13.3.1
+</code></pre></div>
+<hr />
+<h2 id="etape-9-patch-stepsmm-poulies-gt15-21t">Étape 9 — Patch steps/mm poulies GT1.5 21T</h2>
+<p>Fichier concerné : <code>include/marlin/Configuration_COREONE.h</code>, ligne ~547.</p>
+<p>Valeur stock : <code>{ 100, 100, 400, 380 }</code> (ordre : X, Y, Z, E)
+Valeur patchée : <code>{ 98.44, 98.44, 400, 380 }</code> (X et Y modifiés, Z et E inchangés)</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/Documents/Prusa-Firmware-Buddy
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="s1">&#39;s/{ 100, 100, 400, 380 }/{ 98.44, 98.44, 400, 380 }/&#39;</span><span class="w"> </span>include/marlin/Configuration_COREONE.h
+</code></pre></div>
+<p>Vérification :
+<div class="highlight"><pre><span></span><code>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;547,549p&#39;</span><span class="w"> </span>include/marlin/Configuration_COREONE.h
+</code></pre></div></p>
+<p>Puis recompiler en suivant l'étape 8 (en n'oubliant pas de refaire le lien symbolique juste avant).</p>
+<hr />
+<h2 id="etape-10-recuperer-le-bon-fichier-bbf">Étape 10 — Récupérer le bon fichier <code>.bbf</code></h2>
+<p>Le build génère deux fichiers <code>.bbf</code> dans <code>build/products/</code> :</p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Rôle</th>
+<th>À utiliser ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coreone_release_boot_X.X.X.bbf</code></td>
+<td>Firmware <strong>+</strong> bootloader inclus. C'est le format utilisé pour une mise à jour normale via clé USB, identique à ce que Prusa distribue officiellement.</td>
+<td>✅ <strong>Oui, c'est celui-ci</strong></td>
+</tr>
+<tr>
+<td><code>coreone_release_noboot_X.X.X.bbf</code></td>
+<td>Firmware seul, sans bootloader. Réservé à des cas très spécifiques (carte électronique custom).</td>
+<td>❌ Non, sauf cas particulier</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Méthode utilisée : transfert direct via PrusaSlicer</strong> (pas de clé USB nécessaire)</p>
+<ol>
+<li>Ouvrir PrusaSlicer</li>
+<li>Aller dans l'onglet de connexion à l'imprimante (icône imprimante, en haut à droite — nécessite que l'imprimante soit connectée en réseau/PrusaConnect ou en USB direct selon la config)</li>
+<li>Glisser-déposer le fichier <code>coreone_release_boot_X.X.X.bbf</code> (trouvable via le Finder dans <code>~/Documents/Prusa-Firmware-Buddy/build/products/</code>) sur l'interface de transfert de PrusaSlicer</li>
+<li>Le fichier est envoyé directement à l'imprimante, qui propose ensuite la mise à jour comme si le fichier avait été déposé sur une clé USB</li>
+</ol>
+<hr />
+<h2 id="etape-11-casser-le-scelle-appendix-obligatoire-une-seule-fois">Étape 11 — Casser le scellé "appendix" (obligatoire, une seule fois)</h2>
+<p><strong>Qu'est-ce que c'est ?</strong> Une sécurité matérielle physique sur la carte xBuddy — une petite languette de circuit imprimé (symbole "!") qui, tant qu'elle est intacte, force le bootloader à refuser tout firmware non signé par la clé privée de Prusa. La casser indique au bootloader d'accepter du firmware custom. <strong>Irréversible, mais ne casse pas la garantie</strong> (documenté officiellement par Prusa).</p>
+<p>Procédure :
+1. Éteindre et débrancher complètement l'imprimante du secteur
+2. Attendre quelques minutes que l'alimentation se décharge
+3. Ouvrir le boîtier électronique pour accéder à la carte xBuddy
+4. Repérer la petite pièce marquée "!" — c'est l'appendix
+5. Avec un petit tournevis plat fin ou une pince fine, casser délicatement la partie centrale fine du scellé
+6. Refermer le boîtier, rebrancher, rallumer</p>
+<p>Une fois cassé, lors de la mise à jour (via PrusaSlicer ou clé USB), l'écran affiche un avertissement <em>"Warning! Firmware signature validation failed"</em> — c'est normal, il faut valider/ignorer pour poursuivre l'installation.</p>
+<p>Source officielle : https://help.prusa3d.com/article/flashing-custom-firmware-core-one-l-core-one-mk4-s-mk3-9-s-mk3-5-s_814967</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
