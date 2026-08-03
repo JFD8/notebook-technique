@@ -1,0 +1,18 @@
+site_name: Notebook Technique
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: indigo
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - admonition
+nav:
+  - Accueil: index.md
+  - Impression 3D:
+      - Firmware Core One (Mac ARM): 3d-printing/firmware-coreone-mac.md
